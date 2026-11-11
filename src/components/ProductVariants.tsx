@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import AcademiaLinkCard, { BETA_BADGE } from "@/components/AcademiaLinkCard";
 import * as i18n from "@/lib/i18n";
+import { Arrow, ArrowLabel } from "./Arrow";
 
 /* ── Variant 1: Current — 3 equal cut-corner cards ── */
 export function Products1() {
@@ -35,9 +36,9 @@ export function Products1() {
                 </div>
                 <div className="mt-auto">
                   {p.href.startsWith("http") ? (
-                    <a href={p.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-[14px] font-medium text-white border-b border-white/40 pb-1 hover:border-white transition-colors duration-200">{p.cta} &rarr;</a>
+                    <a href={p.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-[14px] font-medium text-white border-b border-white/40 pb-1 hover:border-white transition-colors duration-200"><ArrowLabel>{p.cta}</ArrowLabel></a>
                   ) : (
-                    <Link href={p.href} className="inline-flex items-center text-[14px] font-medium text-white border-b border-white/40 pb-1 hover:border-white transition-colors duration-200">{p.cta} &rarr;</Link>
+                    <Link href={p.href} className="inline-flex items-center text-[14px] font-medium text-white border-b border-white/40 pb-1 hover:border-white transition-colors duration-200"><ArrowLabel>{p.cta}</ArrowLabel></Link>
                   )}
                 </div>
               </div>
@@ -49,7 +50,7 @@ export function Products1() {
   );
 }
 
-/* ── Variant 2: StabX hero card large, NaviX + SupportBot smaller below ── */
+/* ── Variant 2: StabX and NaviX full-width boxes, ACADEMIA Link + SupportBot side by side below ── */
 export function Products2({ lang = "en", supportbotUrl = "https://supportbot.info" }: { lang?: string; supportbotUrl?: string }) {
   const l = lang as import("@/lib/i18n").Lang;
   return (
@@ -63,28 +64,36 @@ export function Products2({ lang = "en", supportbotUrl = "https://supportbot.inf
               <h3 className="text-3xl md:text-4xl lg:text-5xl font-semibold tracking-[-0.03em] mb-3 group-hover:text-neutral-300 transition-colors" style={{ fontFamily: "var(--font-unbounded)" }}>StabX</h3>
               <p className="text-[13px] font-medium tracking-wide uppercase text-neutral-500 mb-4">{i18n.t("products.stabx.tag", l)}</p>
               <p className="text-neutral-400 text-[16px] leading-relaxed mb-8 max-w-lg">{i18n.t("products.stabx.desc", l)}</p>
-              <span className="inline-flex items-center text-[14px] font-medium text-white border-b border-white/40 pb-1 group-hover:border-white transition-colors">{i18n.t("products.stabx.cta", l)} &rarr;</span>
+              <span className="inline-flex items-center text-[14px] font-medium text-white border-b border-white/40 pb-1 group-hover:border-white transition-colors"><ArrowLabel>{i18n.t("products.stabx.cta", l)}</ArrowLabel></span>
             </div>
             <div className="flex justify-center">
               <Image src="/stabx.png" alt="StabX" width={340} height={240} className="object-contain max-w-[240px] md:max-w-[340px]" />
             </div>
           </div>
         </Link>
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-          <Link href={`/navix${lang === "uk" ? "?lang=uk" : ""}`} className="group flex flex-col bg-[#111] p-6 md:p-8 lg:p-10" style={{ clipPath: "polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 0 100%)" }}>
-            <span className={`${BETA_BADGE} self-start mb-6`}>{i18n.t("products.openBeta", l)}</span>
-            <h3 className="text-2xl md:text-3xl font-semibold tracking-[-0.02em] mb-3 group-hover:text-neutral-300 transition-colors" style={{ fontFamily: "var(--font-unbounded)" }}>NaviX</h3>
-            <p className="text-[13px] font-medium tracking-wide uppercase text-neutral-500 mb-4">{i18n.t("products.navix.tag", l)}</p>
-            <p className="text-neutral-400 text-[15px] leading-relaxed mb-6">{i18n.t("products.navix.desc", l)}</p>
-            <span className="mt-auto self-start inline-flex items-center text-[14px] font-medium text-white border-b border-white/40 pb-1 group-hover:border-white transition-colors">{i18n.t("products.navix.cta", l)} &rarr;</span>
-          </Link>
-          <AcademiaLinkCard lang={l} />
+        {/* NaviX: full-width box, same layout as StabX */}
+        <Link href={`/navix${lang === "uk" ? "?lang=uk" : ""}`} className="group block bg-[#111] p-6 md:p-10 lg:p-14 mb-6" style={{ clipPath: "polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 0 100%)" }}>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-center">
+            <div>
+              <span className={`${BETA_BADGE} mb-6`}>{i18n.t("products.openBeta", l)}</span>
+              <h3 className="text-3xl md:text-4xl lg:text-5xl font-semibold tracking-[-0.03em] mb-3 group-hover:text-neutral-300 transition-colors" style={{ fontFamily: "var(--font-unbounded)" }}>NaviX</h3>
+              <p className="text-[13px] font-medium tracking-wide uppercase text-neutral-500 mb-4">{i18n.t("products.navix.tag", l)}</p>
+              <p className="text-neutral-400 text-[16px] leading-relaxed mb-8 max-w-lg">{i18n.t("products.navix.desc", l)}</p>
+              <span className="inline-flex items-center text-[14px] font-medium text-white border-b border-white/40 pb-1 group-hover:border-white transition-colors"><ArrowLabel>{i18n.t("products.navix.cta", l)}</ArrowLabel></span>
+            </div>
+            <div className="flex justify-center">
+              {/* 320 px wide (StabX is 340) so both boxes come out the same height */}
+              <Image src="/navix-module.webp" alt="NaviX" width={900} height={734} className="object-contain w-full h-auto max-w-[230px] md:max-w-[320px]" />
+            </div>
+          </div>
+        </Link>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <AcademiaLinkCard lang={l} showBadge={false} />
           <a href={supportbotUrl} target="_blank" rel="noopener noreferrer" className="group flex flex-col bg-[#111] p-6 md:p-8 lg:p-10" style={{ clipPath: "polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 0 100%)" }}>
-            <span className="self-start inline-block text-[11px] font-medium tracking-wide uppercase text-emerald-400/80 border border-emerald-400/30 px-2.5 py-1 mb-6">{i18n.t("products.live", l)}</span>
             <h3 className="text-2xl md:text-3xl font-semibold tracking-[-0.02em] mb-3 group-hover:text-neutral-300 transition-colors" style={{ fontFamily: "var(--font-unbounded)" }}>SupportBot</h3>
             <p className="text-[13px] font-medium tracking-wide uppercase text-neutral-500 mb-4">{i18n.t("products.supportbot.tag", l)}</p>
             <p className="text-neutral-400 text-[15px] leading-relaxed mb-6">{i18n.t("products.supportbot.desc", l)}</p>
-            <span className="mt-auto self-start inline-flex items-center text-[14px] font-medium text-white border-b border-white/40 pb-1 group-hover:border-white transition-colors">{i18n.t("products.supportbot.cta", l)} &rarr;</span>
+            <span className="mt-auto self-start inline-flex items-center text-[14px] font-medium text-white border-b border-white/40 pb-1 group-hover:border-white transition-colors"><ArrowLabel>{i18n.t("products.supportbot.cta", l)}</ArrowLabel></span>
           </a>
         </div>
       </div>
@@ -112,9 +121,9 @@ export function Products3() {
               <div className="flex-1">
                 <p className="text-neutral-400 text-[15px] leading-relaxed mb-6">{p.desc}</p>
                 {p.href.startsWith("http") ? (
-                  <a href={p.href} target="_blank" rel="noopener noreferrer" className="text-[14px] font-medium text-white border-b border-white/40 pb-1 hover:border-white transition-colors">{p.cta} &rarr;</a>
+                  <a href={p.href} target="_blank" rel="noopener noreferrer" className="text-[14px] font-medium text-white border-b border-white/40 pb-1 hover:border-white transition-colors"><ArrowLabel>{p.cta}</ArrowLabel></a>
                 ) : (
-                  <Link href={p.href} className="text-[14px] font-medium text-white border-b border-white/40 pb-1 hover:border-white transition-colors">{p.cta} &rarr;</Link>
+                  <Link href={p.href} className="text-[14px] font-medium text-white border-b border-white/40 pb-1 hover:border-white transition-colors"><ArrowLabel>{p.cta}</ArrowLabel></Link>
                 )}
               </div>
               {p.hasImage && <Image src="/stabx.png" alt="StabX" width={200} height={140} className="object-contain shrink-0" />}
@@ -151,9 +160,9 @@ export function Products4() {
                 </div>
                 <p className="text-neutral-400 text-[14px] leading-relaxed mb-6">{p.desc}</p>
                 {p.href.startsWith("http") ? (
-                  <a href={p.href} target="_blank" rel="noopener noreferrer" className="text-[13px] font-medium text-white border-b border-white/40 pb-1 hover:border-white transition-colors">{p.cta} &rarr;</a>
+                  <a href={p.href} target="_blank" rel="noopener noreferrer" className="text-[13px] font-medium text-white border-b border-white/40 pb-1 hover:border-white transition-colors"><ArrowLabel>{p.cta}</ArrowLabel></a>
                 ) : (
-                  <Link href={p.href} className="text-[13px] font-medium text-white border-b border-white/40 pb-1 hover:border-white transition-colors">{p.cta} &rarr;</Link>
+                  <Link href={p.href} className="text-[13px] font-medium text-white border-b border-white/40 pb-1 hover:border-white transition-colors"><ArrowLabel>{p.cta}</ArrowLabel></Link>
                 )}
               </div>
             </div>
@@ -183,9 +192,9 @@ export function Products5() {
                 <h3 className="text-3xl md:text-4xl font-semibold tracking-[-0.02em] mb-4" style={{ fontFamily: "var(--font-unbounded)" }}>{p.name}</h3>
                 <p className="text-neutral-400 text-[15px] leading-relaxed max-w-xl mb-6">{p.desc}</p>
                 {p.href.startsWith("http") ? (
-                  <a href={p.href} target="_blank" rel="noopener noreferrer" className="text-[14px] font-medium text-white border-b border-white/40 pb-1 hover:border-white transition-colors">{p.cta} &rarr;</a>
+                  <a href={p.href} target="_blank" rel="noopener noreferrer" className="text-[14px] font-medium text-white border-b border-white/40 pb-1 hover:border-white transition-colors"><ArrowLabel>{p.cta}</ArrowLabel></a>
                 ) : (
-                  <Link href={p.href} className="text-[14px] font-medium text-white border-b border-white/40 pb-1 hover:border-white transition-colors">{p.cta} &rarr;</Link>
+                  <Link href={p.href} className="text-[14px] font-medium text-white border-b border-white/40 pb-1 hover:border-white transition-colors"><ArrowLabel>{p.cta}</ArrowLabel></Link>
                 )}
               </div>
               {p.hasImage && <Image src="/stabx.png" alt="StabX" width={260} height={180} className="object-contain shrink-0" />}
@@ -215,9 +224,9 @@ export function Products6() {
                 <p className="text-neutral-400 text-[15px] leading-relaxed max-w-xl">{p.desc}</p>
               </div>
               {p.href.startsWith("http") ? (
-                <a href={p.href} target="_blank" rel="noopener noreferrer" className="text-neutral-600 hover:text-white transition-colors text-2xl mt-2 shrink-0">&rarr;</a>
+                <a href={p.href} target="_blank" rel="noopener noreferrer" className="text-neutral-600 hover:text-white transition-colors text-2xl mt-2 shrink-0"><Arrow /></a>
               ) : (
-                <Link href={p.href} className="text-neutral-600 hover:text-white transition-colors text-2xl mt-2 shrink-0">&rarr;</Link>
+                <Link href={p.href} className="text-neutral-600 hover:text-white transition-colors text-2xl mt-2 shrink-0"><Arrow /></Link>
               )}
             </div>
           </div>
@@ -243,7 +252,7 @@ export function Products7() {
               <p className="text-[13px] font-medium tracking-wide uppercase text-neutral-500 mb-3">Optical Stabilization</p>
               <h3 className="text-3xl md:text-4xl font-semibold tracking-[-0.02em] mb-4" style={{ fontFamily: "var(--font-unbounded)" }}>StabX</h3>
               <p className="text-neutral-400 text-[15px] leading-relaxed mb-6">GPS-free flight stabilization trusted by 700+ Armed Forces units. Day and night variants. Auto-returns home on signal loss.</p>
-              <Link href="/stabx" className="text-[14px] font-medium text-white border-b border-white/40 pb-1 hover:border-white transition-colors inline-block w-fit">View modules &rarr;</Link>
+              <Link href="/stabx" className="text-[14px] font-medium text-white border-b border-white/40 pb-1 hover:border-white transition-colors inline-block w-fit"><ArrowLabel>View modules</ArrowLabel></Link>
             </div>
           </div>
         </div>
@@ -259,9 +268,9 @@ export function Products7() {
             </div>
             <p className="text-neutral-400 text-[14px] max-w-sm">{p.desc}</p>
             {p.href.startsWith("http") ? (
-              <a href={p.href} target="_blank" rel="noopener noreferrer" className="text-[14px] font-medium text-white border-b border-white/40 pb-1 hover:border-white transition-colors shrink-0">{p.cta} &rarr;</a>
+              <a href={p.href} target="_blank" rel="noopener noreferrer" className="text-[14px] font-medium text-white border-b border-white/40 pb-1 hover:border-white transition-colors shrink-0"><ArrowLabel>{p.cta}</ArrowLabel></a>
             ) : (
-              <Link href={p.href} className="text-[14px] font-medium text-white border-b border-white/40 pb-1 hover:border-white transition-colors shrink-0">{p.cta} &rarr;</Link>
+              <Link href={p.href} className="text-[14px] font-medium text-white border-b border-white/40 pb-1 hover:border-white transition-colors shrink-0"><ArrowLabel>{p.cta}</ArrowLabel></Link>
             )}
           </div>
         ))}
@@ -288,9 +297,9 @@ export function Products8() {
               <h3 className="text-2xl font-semibold tracking-[-0.02em] mb-3" style={{ fontFamily: "var(--font-unbounded)" }}>{p.name}</h3>
               <p className="text-neutral-400 text-[14px] leading-relaxed mb-6">{p.desc}</p>
               {p.href.startsWith("http") ? (
-                <a href={p.href} target="_blank" rel="noopener noreferrer" className="text-[13px] font-medium text-white border-b border-white/40 pb-1 hover:border-white transition-colors">{p.cta} &rarr;</a>
+                <a href={p.href} target="_blank" rel="noopener noreferrer" className="text-[13px] font-medium text-white border-b border-white/40 pb-1 hover:border-white transition-colors"><ArrowLabel>{p.cta}</ArrowLabel></a>
               ) : (
-                <Link href={p.href} className="text-[13px] font-medium text-white border-b border-white/40 pb-1 hover:border-white transition-colors">{p.cta} &rarr;</Link>
+                <Link href={p.href} className="text-[13px] font-medium text-white border-b border-white/40 pb-1 hover:border-white transition-colors"><ArrowLabel>{p.cta}</ArrowLabel></Link>
               )}
             </div>
           ))}
@@ -312,7 +321,7 @@ export function Products9() {
             <p className="text-[13px] font-medium tracking-wide uppercase text-neutral-500 mb-4">Flagship Product</p>
             <h3 className="text-4xl md:text-5xl font-semibold tracking-[-0.03em] mb-6" style={{ fontFamily: "var(--font-unbounded)" }}>StabX</h3>
             <p className="text-neutral-400 text-[16px] leading-relaxed mb-8">Optical flight stabilization without GPS. Trusted by 700+ Armed Forces of Ukraine units across 47 UAV platforms. Day and night variants.</p>
-            <Link href="/stabx" className="inline-flex items-center text-[14px] font-medium text-white border-b border-white/40 pb-1 hover:border-white transition-colors">View modules &rarr;</Link>
+            <Link href="/stabx" className="inline-flex items-center text-[14px] font-medium text-white border-b border-white/40 pb-1 hover:border-white transition-colors"><ArrowLabel>View modules</ArrowLabel></Link>
           </div>
           <div className="flex justify-center">
             <Image src="/stabx.png" alt="StabX" width={380} height={280} className="object-contain" />
@@ -324,13 +333,13 @@ export function Products9() {
             <span className="inline-block text-[11px] font-medium tracking-wide uppercase text-neutral-500 border border-neutral-700 px-2.5 py-1 mb-4">In Testing</span>
             <h3 className="text-3xl font-semibold tracking-[-0.02em] mb-3" style={{ fontFamily: "var(--font-unbounded)" }}>NaviX</h3>
             <p className="text-neutral-400 text-[15px] leading-relaxed mb-6">GPS-free visual navigation. Matches camera imagery with satellite maps. 19.5m accuracy on Raspberry Pi 5.</p>
-            <Link href="/navix" className="text-[14px] font-medium text-white border-b border-white/40 pb-1 hover:border-white transition-colors">Join waitlist &rarr;</Link>
+            <Link href="/navix" className="text-[14px] font-medium text-white border-b border-white/40 pb-1 hover:border-white transition-colors"><ArrowLabel>Join waitlist</ArrowLabel></Link>
           </div>
           <div className="border-t-2 border-white/20 pt-8">
             <span className="inline-block text-[11px] font-medium tracking-wide uppercase text-emerald-400/80 border border-emerald-400/30 px-2.5 py-1 mb-4">Live</span>
             <h3 className="text-3xl font-semibold tracking-[-0.02em] mb-3" style={{ fontFamily: "var(--font-unbounded)" }}>SupportBot</h3>
             <p className="text-neutral-400 text-[15px] leading-relaxed mb-6">24/7 automated technical support for StabX operators and integrators via Signal.</p>
-            <a href="https://supportbot.info" target="_blank" rel="noopener noreferrer" className="text-[14px] font-medium text-white border-b border-white/40 pb-1 hover:border-white transition-colors">Open SupportBot &rarr;</a>
+            <a href="https://supportbot.info" target="_blank" rel="noopener noreferrer" className="text-[14px] font-medium text-white border-b border-white/40 pb-1 hover:border-white transition-colors"><ArrowLabel>Open SupportBot</ArrowLabel></a>
           </div>
         </div>
       </div>
@@ -351,7 +360,7 @@ export function Products10() {
             <div className="lg:sticky lg:top-28">
               <p className="text-[12px] font-medium tracking-wide uppercase text-neutral-500 mb-4">01 — Stabilization</p>
               <h3 className="text-5xl md:text-6xl font-bold tracking-[-0.04em] mb-6" style={{ fontFamily: "var(--font-unbounded)" }}>StabX</h3>
-              <Link href="/stabx" className="text-[14px] font-medium text-white border-b border-white/40 pb-1 hover:border-white transition-colors">View modules &rarr;</Link>
+              <Link href="/stabx" className="text-[14px] font-medium text-white border-b border-white/40 pb-1 hover:border-white transition-colors"><ArrowLabel>View modules</ArrowLabel></Link>
             </div>
             <div className="flex flex-col md:flex-row gap-10 items-start">
               <div className="flex-1">
@@ -370,7 +379,7 @@ export function Products10() {
               <h3 className="text-5xl md:text-6xl font-bold tracking-[-0.04em] mb-4" style={{ fontFamily: "var(--font-unbounded)" }}>NaviX</h3>
               <span className="inline-block text-[11px] font-medium tracking-wide uppercase text-neutral-500 border border-neutral-700 px-2.5 py-1 mb-6">In Testing</span>
               <br />
-              <Link href="/navix" className="text-[14px] font-medium text-white border-b border-white/40 pb-1 hover:border-white transition-colors">Join waitlist &rarr;</Link>
+              <Link href="/navix" className="text-[14px] font-medium text-white border-b border-white/40 pb-1 hover:border-white transition-colors"><ArrowLabel>Join waitlist</ArrowLabel></Link>
             </div>
             <div>
               <p className="text-neutral-300 text-[16px] leading-relaxed mb-6">Visual localization for UAVs in GPS-denied environments. Matches onboard camera imagery against pre-processed satellite maps using AI, achieving 19.5m mean accuracy at 50–150m altitude.</p>
@@ -386,7 +395,7 @@ export function Products10() {
               <h3 className="text-5xl md:text-6xl font-bold tracking-[-0.04em] mb-4" style={{ fontFamily: "var(--font-unbounded)" }}>SupportBot</h3>
               <span className="inline-block text-[11px] font-medium tracking-wide uppercase text-emerald-400/80 border border-emerald-400/30 px-2.5 py-1 mb-6">Live</span>
               <br />
-              <a href="https://supportbot.info" target="_blank" rel="noopener noreferrer" className="text-[14px] font-medium text-white border-b border-white/40 pb-1 hover:border-white transition-colors">Open SupportBot &rarr;</a>
+              <a href="https://supportbot.info" target="_blank" rel="noopener noreferrer" className="text-[14px] font-medium text-white border-b border-white/40 pb-1 hover:border-white transition-colors"><ArrowLabel>Open SupportBot</ArrowLabel></a>
             </div>
             <div>
               <p className="text-neutral-300 text-[16px] leading-relaxed">24/7 automated technical support for StabX operators and integrators. Instant answers to integration questions, troubleshooting, and configuration via Signal. No waiting for human response.</p>

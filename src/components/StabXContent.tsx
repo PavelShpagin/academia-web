@@ -5,6 +5,7 @@ import Nav from "./Nav";
 import ContactModal, { ModalVariant } from "./ContactModal";
 import { Lang, t } from "@/lib/i18n";
 import { useLang } from "@/lib/useLang";
+import { ArrowLabel } from "./Arrow";
 
 export default function StabXContent({ initialLang = "en" }: { initialLang?: Lang }) {
   const [lang, setLang] = useLang(initialLang);
@@ -113,7 +114,7 @@ export default function StabXContent({ initialLang = "en" }: { initialLang?: Lan
                     rel="noopener noreferrer"
                     className="inline-flex items-center mt-6 text-[14px] font-medium text-white border-b border-white/40 pb-1 hover:border-white transition-colors duration-200"
                   >
-                    {t("stabx.buyBrave1", lang)} &rarr;
+                    <ArrowLabel>{t("stabx.buyBrave1", lang)}</ArrowLabel>
                   </a>
                 ) : (
                   <div className="mt-6 h-[21px]" />

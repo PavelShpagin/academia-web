@@ -4,6 +4,7 @@ import Link from "next/link";
 import Nav from "./Nav";
 import { Lang, t } from "@/lib/i18n";
 import { useLang } from "@/lib/useLang";
+import { ArrowLabel } from "./Arrow";
 
 export default function NaviLocContent({ initialLang = "en" }: { initialLang?: Lang }) {
   const [lang, setLang] = useLang(initialLang);
@@ -34,7 +35,7 @@ export default function NaviLocContent({ initialLang = "en" }: { initialLang?: L
               rel="noopener noreferrer"
               className="text-[15px] font-medium text-black hover:text-neutral-600 transition-colors duration-200"
             >
-              {t("naviloc.fullPaper", lang)}&nbsp;&rarr;
+              <ArrowLabel>{t("naviloc.fullPaper", lang)}</ArrowLabel>
             </a>
           </div>
         </div>
@@ -137,7 +138,7 @@ export default function NaviLocContent({ initialLang = "en" }: { initialLang?: L
             {t("naviloc.ctaB", lang)}
           </p>
           <Link href="/navix" className="inline-flex items-center h-12 px-7 text-[15px] font-medium bg-black text-white hover:bg-neutral-800 transition-colors duration-200">
-            {t("naviloc.learnNavix", lang)}&nbsp;&rarr;
+            <ArrowLabel>{t("naviloc.learnNavix", lang)}</ArrowLabel>
           </Link>
         </div>
       </article>

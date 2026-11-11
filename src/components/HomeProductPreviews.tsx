@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import AcademiaLinkCard, { BETA_BADGE } from "@/components/AcademiaLinkCard";
 import { Lang, t } from "@/lib/i18n";
+import { ArrowLabel } from "./Arrow";
 
 export const PRODUCT_PREVIEWS = ["grid", "stacked", "feature"] as const;
 export type ProductPreview = (typeof PRODUCT_PREVIEWS)[number];
@@ -48,7 +49,7 @@ function CardText({ badge, badgeClass, title, tag, desc, cta, large }: { badge: 
       </h3>
       <p className="text-[13px] font-medium tracking-wide uppercase text-neutral-500 mb-4">{tag}</p>
       <p className={`text-neutral-400 ${large ? "text-[16px] max-w-lg" : "text-[15px]"} leading-relaxed mb-8`}>{desc}</p>
-      <span className="mt-auto self-start inline-flex items-center text-[14px] font-medium text-white border-b border-white/40 pb-1 group-hover:border-white transition-colors">{cta} &rarr;</span>
+      <span className="mt-auto self-start inline-flex items-center text-[14px] font-medium text-white border-b border-white/40 pb-1 group-hover:border-white transition-colors"><ArrowLabel>{cta}</ArrowLabel></span>
     </div>
   );
 }

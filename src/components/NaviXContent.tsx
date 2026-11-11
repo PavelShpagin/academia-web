@@ -6,6 +6,7 @@ import { BetaTag, NaviXFooter, Screenshot, naviXShot } from "./NaviXPreviews";
 import { Lang, t } from "@/lib/i18n";
 import { useLang } from "@/lib/useLang";
 import { useState } from "react";
+import { ArrowLabel } from "./Arrow";
 
 export default function NaviXContent({ initialLang = "en" }: { initialLang?: Lang }) {
   const [lang, setLang] = useLang(initialLang);
@@ -30,7 +31,7 @@ export default function NaviXContent({ initialLang = "en" }: { initialLang?: Lan
               <button onClick={() => setModalOpen(true)} className="inline-flex items-center h-12 px-8 text-[15px] font-medium bg-white text-black hover:bg-neutral-200 transition-colors cursor-pointer">
                 {t("navix.requestAccess", lang)}
               </button>
-              <Link href={`/research/naviloc${lang === "uk" ? "?lang=uk" : ""}`} className="text-[14px] font-medium text-white border-b border-white/40 pb-1 hover:border-white transition-colors">{t("navix.basedOn", lang)} &rarr;</Link>
+              <Link href={`/research/naviloc${lang === "uk" ? "?lang=uk" : ""}`} className="text-[14px] font-medium text-white border-b border-white/40 pb-1 hover:border-white transition-colors"><ArrowLabel>{t("navix.basedOn", lang)}</ArrowLabel></Link>
             </div>
           </div>
           <Screenshot {...naviXShot("corridor", lang)} lang={lang} framed={false} preload sizes="(min-width: 1400px) 700px, (min-width: 1024px) 56vw, 100vw" />

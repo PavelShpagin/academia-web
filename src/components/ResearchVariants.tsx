@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Lang, t } from "@/lib/i18n";
+import { Arrow, ArrowLabel } from "./Arrow";
 
 const papers = [
   {
@@ -28,7 +29,7 @@ export function Research1({ lang = "en" }: { lang?: Lang }) {
                   <h3 className="text-2xl md:text-3xl font-semibold tracking-[-0.02em] mb-4 group-hover:text-neutral-300 transition-colors">{p.title}</h3>
                   <p className="text-[15px] text-neutral-400 leading-relaxed max-w-2xl">{t("research.naviloc.desc", lang)}</p>
                 </div>
-                <span className="text-neutral-600 group-hover:text-white transition-colors text-2xl mt-2 shrink-0">&rarr;</span>
+                <span className="text-neutral-600 group-hover:text-white transition-colors text-2xl mt-2 shrink-0"><Arrow /></span>
               </div>
             </Link>
           ))}
@@ -93,7 +94,7 @@ export function Research3() {
                 <p className="text-[11px] font-medium tracking-wide uppercase text-neutral-500 mb-2">{p.tag} · {p.authors}</p>
                 <h3 className="text-xl font-semibold tracking-[-0.01em] mb-3 group-hover:text-neutral-300 transition-colors">{p.title}</h3>
                 <p className="text-[14px] text-neutral-400 leading-relaxed mb-4">{p.desc}</p>
-                <span className="text-[14px] font-medium text-white border-b border-white/40 pb-1 group-hover:border-white transition-colors">Read article &rarr;</span>
+                <span className="text-[14px] font-medium text-white border-b border-white/40 pb-1 group-hover:border-white transition-colors"><ArrowLabel>Read article</ArrowLabel></span>
               </Link>
             ))}
           </div>
@@ -165,7 +166,7 @@ export function Research6() {
             <div className="flex items-center gap-6 text-[13px]">
               <span className="text-neutral-500">{p.authors}</span>
               <Link href={p.href} className="text-white border-b border-white/40 pb-0.5 hover:border-white transition-colors">Read article</Link>
-              <a href={p.externalHref} target="_blank" rel="noopener noreferrer" className="text-neutral-400 hover:text-white transition-colors">MDPI &rarr;</a>
+              <a href={p.externalHref} target="_blank" rel="noopener noreferrer" className="text-neutral-400 hover:text-white transition-colors"><ArrowLabel>MDPI</ArrowLabel></a>
             </div>
           </div>
         ))}

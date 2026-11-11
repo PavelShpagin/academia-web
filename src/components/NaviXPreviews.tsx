@@ -6,6 +6,7 @@ import ContactModal from "./ContactModal";
 import { Lang, t } from "@/lib/i18n";
 import { useLang } from "@/lib/useLang";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { ArrowLabel } from "./Arrow";
 
 export type NaviXPreviewVariant = "split" | "wide" | "workflow";
 
@@ -310,7 +311,7 @@ function AccessButton({ lang, onClick }: { lang: Lang; onClick: () => void }) {
 function ResearchLink({ lang }: { lang: Lang }) {
   return (
     <Link href={`/research/naviloc${lang === "uk" ? "?lang=uk" : ""}`} className="text-[14px] font-medium text-white border-b border-white/40 pb-1 hover:border-white transition-colors">
-      {t("navix.basedOn", lang)} &rarr;
+      <ArrowLabel>{t("navix.basedOn", lang)}</ArrowLabel>
     </Link>
   );
 }
@@ -538,7 +539,7 @@ function WorkflowVariant({ lang, c, onOpen }: { lang: Lang; c: Copy; onOpen: () 
             ))}
           </div>
           <Link href={`/stabx${lang === "uk" ? "?lang=uk" : ""}`} className="inline-block mt-10 text-[14px] font-medium text-white border-b border-white/40 pb-1 hover:border-white transition-colors">
-            {c.aboutStabx} &rarr;
+            <ArrowLabel>{c.aboutStabx}</ArrowLabel>
           </Link>
         </div>
       </section>
