@@ -34,7 +34,7 @@ export default function StabXContent({ initialLang = "en" }: { initialLang?: Lan
                 camera: t("stabx.camera.visible", lang),
                 buyUrl: "https://market-brave1.delta.mil.gov.ua/modul-optychnoi-stabilizatsii/4710/",
                 icon: "day" as const,
-                img: "/stabx-day.png",
+                img: "/stabx-day.webp",
               },
               {
                 name: "StabX Night",
@@ -42,14 +42,14 @@ export default function StabXContent({ initialLang = "en" }: { initialLang?: Lan
                 camera: t("stabx.camera.thermal", lang),
                 buyUrl: "https://market-brave1.delta.mil.gov.ua/modul-optychnoi-stabilizatsii/4646/",
                 icon: "night" as const,
-                img: "/stabx.png",
+                img: "/stabx-night.webp",
               },
               {
                 name: "StabX Day+Night",
                 desc: t("stabx.daynight.desc", lang),
                 camera: t("stabx.camera.both", lang),
                 buyUrl: "https://market-brave1.delta.mil.gov.ua/modul-optychnoi-stabilizatsii/6451/",
-                img: "/day-night.png",
+                img: "/stabx-day-night.webp",
                 icon: "both" as const,
               },
               {

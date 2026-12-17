@@ -57,7 +57,7 @@ function CardText({ badge, badgeClass, title, tag, desc, cta, large }: { badge: 
 function StabXImage({ className = "" }: { className?: string }) {
   return (
     <div className={`relative ${className}`}>
-      <Image src="/stabx.png" alt="StabX" fill sizes="(min-width: 1024px) 560px, 90vw" className="object-contain p-6" />
+      <Image src="/stabx-night.webp" alt="StabX" fill sizes="(min-width: 1024px) 560px, 90vw" className="object-contain p-6" />
     </div>
   );
 }
@@ -144,7 +144,7 @@ function StackedLayout({ lang, supportbotUrl }: LayoutProps) {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-center">
           {stabxText(lang, true)}
           <div className="flex justify-center">
-            <Image src="/stabx.png" alt="StabX" width={340} height={240} className="object-contain max-w-[240px] md:max-w-[340px]" />
+            <Image src="/stabx-night.webp" alt="StabX" width={340} height={240} className="object-contain max-w-[240px] md:max-w-[340px]" />
           </div>
         </div>
       </CardLink>
