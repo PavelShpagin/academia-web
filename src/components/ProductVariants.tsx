@@ -14,7 +14,7 @@ export function Products1() {
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
           {[
-            { name: "StabX", tag: "Optical Stabilization", desc: "GPS-free flight stabilization trusted by 700+ Armed Forces units. Keeps position, maintains heading, auto-returns home on signal loss.", specs: [["Variants", "Day / Night / Day+Night"], ["Altitude", "50–1000m"], ["Weight", "<100g"], ["Integration", "4 wires, Ardupilot"]], href: "/stabx", cta: "View modules", image: "/stabx-night.webp", status: null },
+            { name: "StabX", tag: "Optical Stabilization", desc: "GPS-free flight stabilization trusted by 700+ Armed Forces units. Keeps position, maintains heading, auto-returns home on signal loss.", specs: [["Variants", "Day / Night / Day+Night"], ["Altitude", "50–1000m"], ["Weight", "<100g"], ["Integration", "4 wires, Ardupilot"]], href: "/stabx", cta: "View modules", image: "/stabx-night-v2.webp", status: null },
             { name: "NaviX", tag: "Visual Navigation", desc: "AI-powered GPS-free navigation. Matches camera imagery with satellite maps for autonomous position estimation in EW-contested environments.", specs: [["Accuracy", "19.5m avg"], ["Platform", "Raspberry Pi 5"], ["FPS", "9 frames/sec"], ["Based on", "NaviLoc paper"]], href: "/navix", cta: "Join waitlist", image: null, status: "In Testing" },
             { name: "SupportBot", tag: "Automated Technical Support", desc: "AI-powered technical support for StabX operators and integrators. Instant answers, integration guides, and troubleshooting — 24/7.", specs: [["Response", "Instant"], ["Availability", "24/7"], ["Coverage", "StabX / NaviX"], ["Platform", "Signal"]], href: "https://supportbot.info", cta: "Open SupportBot", image: null, status: "Live" },
           ].map((p) => (
@@ -67,7 +67,7 @@ export function Products2({ lang = "en", supportbotUrl = "https://supportbot.inf
               <span className="inline-flex items-center text-[14px] font-medium text-white border-b border-white/40 pb-1 group-hover:border-white transition-colors"><ArrowLabel>{i18n.t("products.stabx.cta", l)}</ArrowLabel></span>
             </div>
             <div className="flex justify-center">
-              <Image src="/stabx-night.webp" alt="StabX" width={340} height={240} className="object-contain max-w-[240px] md:max-w-[340px]" />
+              <Image src="/stabx-night-v2.webp" alt="StabX" width={340} height={240} className="object-contain max-w-[240px] md:max-w-[340px]" />
             </div>
           </div>
         </Link>
@@ -126,7 +126,7 @@ export function Products3() {
                   <Link href={p.href} className="text-[14px] font-medium text-white border-b border-white/40 pb-1 hover:border-white transition-colors"><ArrowLabel>{p.cta}</ArrowLabel></Link>
                 )}
               </div>
-              {p.hasImage && <Image src="/stabx-night.webp" alt="StabX" width={200} height={140} className="object-contain shrink-0" />}
+              {p.hasImage && <Image src="/stabx-night-v2.webp" alt="StabX" width={200} height={140} className="object-contain shrink-0" />}
             </div>
           </div>
         ))}
@@ -143,7 +143,7 @@ export function Products4() {
         <h2 className="text-4xl md:text-5xl font-semibold tracking-[-0.03em] text-black mb-20">Products</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {[
-            { name: "StabX", tag: "Optical Stabilization", desc: "GPS-free flight stabilization. 700+ AFU units. Day/Night.", href: "/stabx", cta: "View modules", image: "/stabx-night.webp", status: null },
+            { name: "StabX", tag: "Optical Stabilization", desc: "GPS-free flight stabilization. 700+ AFU units. Day/Night.", href: "/stabx", cta: "View modules", image: "/stabx-night-v2.webp", status: null },
             { name: "NaviX", tag: "Visual Navigation", desc: "GPS-free navigation via satellite map matching. 19.5m accuracy.", href: "/navix", cta: "Join waitlist", image: null, status: "In Testing" },
             { name: "SupportBot", tag: "Technical Support", desc: "24/7 automated support for operators via Signal.", href: "https://supportbot.info", cta: "Open", image: null, status: "Live" },
           ].map((p) => (
@@ -197,7 +197,7 @@ export function Products5() {
                   <Link href={p.href} className="text-[14px] font-medium text-white border-b border-white/40 pb-1 hover:border-white transition-colors"><ArrowLabel>{p.cta}</ArrowLabel></Link>
                 )}
               </div>
-              {p.hasImage && <Image src="/stabx-night.webp" alt="StabX" width={260} height={180} className="object-contain shrink-0" />}
+              {p.hasImage && <Image src="/stabx-night-v2.webp" alt="StabX" width={260} height={180} className="object-contain shrink-0" />}
             </div>
           </div>
         ))}
@@ -246,7 +246,7 @@ export function Products7() {
         <div className="mb-16">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-0" style={{ clipPath: "polygon(0 0, calc(100% - 36px) 0, 100% 36px, 100% 100%, 0 100%)" }}>
             <div className="bg-[#0a0a0a] flex items-center justify-center p-12 min-h-[300px]">
-              <Image src="/stabx-night.webp" alt="StabX module" width={320} height={240} className="object-contain" />
+              <Image src="/stabx-night-v2.webp" alt="StabX module" width={320} height={240} className="object-contain" />
             </div>
             <div className="bg-[#111] p-10 md:p-14 flex flex-col justify-center">
               <p className="text-[13px] font-medium tracking-wide uppercase text-neutral-500 mb-3">Optical Stabilization</p>
@@ -324,7 +324,7 @@ export function Products9() {
             <Link href="/stabx" className="inline-flex items-center text-[14px] font-medium text-white border-b border-white/40 pb-1 hover:border-white transition-colors"><ArrowLabel>View modules</ArrowLabel></Link>
           </div>
           <div className="flex justify-center">
-            <Image src="/stabx-night.webp" alt="StabX" width={380} height={280} className="object-contain" />
+            <Image src="/stabx-night-v2.webp" alt="StabX" width={380} height={280} className="object-contain" />
           </div>
         </div>
         {/* NaviX + SupportBot */}
@@ -367,7 +367,7 @@ export function Products10() {
                 <p className="text-neutral-300 text-[16px] leading-relaxed mb-6">Optical flight stabilization without GPS, compass, or external signals. A downward-facing camera tracks terrain in real time, fusing optical flow with IMU data. The drone holds position, maintains heading, and returns home autonomously on signal loss.</p>
                 <p className="text-neutral-500 text-[14px] leading-relaxed">Deployed with 700+ AFU units across 47 UAV platforms. Day and night variants. &lt;100g. 4 wires to integrate.</p>
               </div>
-              <Image src="/stabx-night.webp" alt="StabX" width={240} height={170} className="object-contain shrink-0" />
+              <Image src="/stabx-night-v2.webp" alt="StabX" width={240} height={170} className="object-contain shrink-0" />
             </div>
           </div>
         </div>
