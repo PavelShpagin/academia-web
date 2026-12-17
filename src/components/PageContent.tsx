@@ -27,11 +27,11 @@ export default function PageContent({ units, initialLang = "en", preview = null 
       <section className="relative flex flex-col" style={{ minHeight: "100svh" }}>
         <div className="relative flex-1 flex items-end lg:items-stretch overflow-hidden pt-[72px]">
           <div className="absolute right-[6%] top-[6%] bottom-[6%] w-[53%] hidden lg:block xl:right-[8%] xl:top-[8%] xl:bottom-[8%] xl:w-[48%] 2xl:right-[12%] 2xl:top-[12%] 2xl:bottom-[12%] 2xl:w-[42%]">
-            <Image src="/drone-stabx.webp" alt="" fill className="object-contain object-center opacity-90" priority />
+            <Image src="/drone-stabx-c1.webp" alt="" fill className="object-contain object-center opacity-90" priority />
             <div className="absolute inset-0 bg-gradient-to-r from-white from-5% via-white/50 via-25% to-transparent to-55%" />
           </div>
           <div className="absolute left-[5%] right-[5%] top-[72px] bottom-[45%] lg:hidden pointer-events-none">
-            <Image src="/drone-stabx.webp" alt="" fill className="object-contain object-center opacity-90" priority />
+            <Image src="/drone-stabx-c1.webp" alt="" fill className="object-contain object-center opacity-90" priority />
           </div>
           <div className="relative max-w-[1400px] mx-auto w-full px-6 md:px-12 lg:px-24 pb-12 lg:pb-0 z-[2] lg:flex lg:flex-col lg:before:content-[''] lg:before:flex-[1_1_0px]">
             <div className="absolute -inset-x-6 -bottom-12 -top-40 lg:hidden pointer-events-none -z-[1]" style={{ background: "linear-gradient(to top, white 0%, white 35%, rgba(255,255,255,0.95) 50%, rgba(255,255,255,0.7) 65%, rgba(255,255,255,0.3) 80%, transparent 90%)" }} />
