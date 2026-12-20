@@ -83,7 +83,7 @@ export function Products2({ lang = "en", supportbotUrl = "https://supportbot.inf
             </div>
             <div className="flex justify-center">
               {/* 320 px wide (StabX is 340) so both boxes come out the same height */}
-              <Image src="/navix-module.webp" alt="NaviX" width={900} height={734} className="object-contain w-full h-auto max-w-[230px] md:max-w-[320px]" />
+              <Image src="/navix-module-v2.webp" alt="NaviX" width={1200} height={1011} className="object-contain w-full h-auto max-w-[230px] md:max-w-[320px]" />
             </div>
           </div>
         </Link>
